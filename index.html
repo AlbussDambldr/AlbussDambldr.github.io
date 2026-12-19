@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vladislav · Albus — boty i automatyzacje</title>
+<meta name="description" content="Boty Telegram i Discord, automatyzacje Google Sheets i Excel, integracje API, proste aplikacje webowe.">
+<link rel="icon" href="phoenix.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#111831; --card:#151d3a; --line:#26305a;
+  --text:#e8ebf5; --muted:#9aa3c4; --gold:#e8b64c; --gold2:#ffd98a; --ember:#ff7a3d;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(232,182,76,.13),transparent 60%),
+             radial-gradient(700px 500px at -10% 30%,rgba(80,110,255,.12),transparent 60%)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:.3px}
+.brand img{width:34px;height:34px}
+.brand span b{color:var(--gold)}
+.links{margin-left:auto;display:flex;gap:20px}
+.links a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.links a:hover{color:var(--gold2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.lang button.on{background:var(--gold);color:#1a1405;font-weight:700}
+@media(max-width:720px){.links{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{padding-top:80px;padding-bottom:60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:12px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.1rem;max-width:560px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--gold);transition:transform .2s,box-shadow .2s}
+.btn.main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,182,76,.35)}
+.hero-art{position:relative;display:grid;place-items:center}
+.hero-art img{width:min(320px,80%);filter:drop-shadow(0 0 40px rgba(255,122,61,.35));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.hero-art{justify-self:start}.hero-art{order:-1}.hero-art img{width:150px}}
+
+/* sections */
+section{padding:60px 0}
+h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(232,182,76,.6);transform:translateY(-3px)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:rgba(232,182,76,.12);margin-bottom:14px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-bottom:22px}
+.proj:nth-child(even) .demo{order:-1}
+@media(max-width:820px){.proj{grid-template-columns:1fr}.proj:nth-child(even) .demo{order:0}}
+.proj h3{font-size:1.3rem;margin-bottom:8px}
+.proj ul{list-style:none;margin:14px 0;color:var(--muted)}
+.proj li{padding-left:22px;position:relative;margin:6px 0}
+.proj li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold2)}
+
+/* demo mockups */
+.demo{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0e1428;font-size:.85rem}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#182044;font-weight:600}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.9rem}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#0e1428,#101a36)}
+.msg{max-width:80%;padding:8px 12px;border-radius:14px;line-height:1.4}
+.me{align-self:flex-end;background:#2b5bd7;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:#1d2647;border-bottom-left-radius:4px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.kb span{background:#26315c;border-radius:8px;padding:5px;text-align:center;font-size:.78rem}
+.embed{margin:14px;border-left:4px solid var(--gold);background:#1a2140;border-radius:6px;padding:12px 14px}
+.embed b{color:var(--gold2)}
+.embed table{width:100%;margin-top:8px;border-collapse:collapse}
+.embed td{padding:3px 0;color:var(--muted)}
+.embed td:last-child{text-align:right;color:var(--text)}
+.sheet{width:100%;border-collapse:collapse;font-size:.8rem}
+.sheet th,.sheet td{border:1px solid #243058;padding:6px 8px;text-align:left}
+.sheet th{background:#1a2347;color:var(--muted);font-weight:600}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.tot td{background:rgba(232,182,76,.12);font-weight:700;color:var(--gold2)}
+.up{color:#4cd18a}.down{color:#ff6b6b}
+.calc{padding:16px;display:grid;gap:10px}
+.field{display:flex;justify-content:space-between;background:#1a2140;border-radius:8px;padding:8px 12px}
+.field span:last-child{color:var(--gold2);font-weight:700}
+.meter{height:10px;border-radius:999px;background:#1a2140;overflow:hidden}
+.meter i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#4cd18a,var(--gold),var(--ember))}
+
+/* steps */
+.steps{counter-reset:s}
+.step{counter-increment:s;position:relative;padding-left:58px}
+.step::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1a1405;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.note{margin-top:26px;padding:16px 20px;border:1px dashed rgba(232,182,76,.5);border-radius:var(--r);color:var(--muted)}
+.note b{color:var(--gold2)}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(135deg,#18214a,#141a36);border:1px solid var(--line);border-radius:24px;padding:50px 24px}
+.contact p{color:var(--muted);max-width:560px;margin:10px auto 26px}
+footer{padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
+
+/* sparks */
+.spark{position:fixed;pointer-events:none;width:5px;height:5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--ember);z-index:50;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="phoenix.svg" alt=""><span>Vladislav · <b>Albus</b></span></a>
+    <nav class="links">
+      <a href="#services" data-i="nav_services"></a>
+      <a href="#projects" data-i="nav_projects"></a>
+      <a href="#how" data-i="nav_how"></a>
+      <a href="#contact" data-i="nav_contact"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="pl">PL</button><button data-l="en">EN</button><button data-l="uk">UA</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow" data-i="hero_eyebrow"></div>
+      <h1 data-i="hero_title"></h1>
+      <p class="lead" data-i="hero_lead"></p>
+      <div class="cta">
+        <a class="btn main sparkle" href="#contact" data-i="hero_cta"></a>
+        <a class="btn sparkle" href="#projects" data-i="hero_cta2"></a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="phoenix.svg" alt="Phoenix"></div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 data-i="srv_title"></h2>
+      <p class="sub" data-i="srv_sub"></p>
+      <div class="grid g4">
+        <div class="card reveal"><div class="ico">🤖</div><h3 data-i="srv1_t"></h3><p data-i="srv1_d"></p></div>
+        <div class="card reveal"><div class="ico">📊</div><h3 data-i="srv2_t"></h3><p data-i="srv2_d"></p></div>
+        <div class="card reveal"><div class="ico">🔗</div><h3 data-i="srv3_t"></h3><p data-i="srv3_d"></p></div>
+        <div class="card reveal"><div class="ico">🌐</div><h3 data-i="srv4_t"></h3><p data-i="srv4_d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2 data-i="prj_title"></h2>
+      <p class="sub" data-i="prj_sub"></p>
+
+      <div class="proj reveal">
+        <div>
+          <h3 data-i="p1_t"></h3>
+          <p data-i="p1_d"></p>
+          <ul><li data-i="p1_a"></li><li data-i="p1_b"></li><li data-i="p1_c"></li></ul>
+          <div class="tags"><span class="tag">Telegram Bot API</span><span class="tag">Google Apps Script</span><span class="tag">AI</span><span class="tag">Google Sheets</span></div>
+        </div>
+        <div class="demo">
+          <div class="bar"><div class="dot" style="background:#e8b64c">🐹</div><span data-i="d1_name"></span></div>
+          <div class="chat">
+            <div class="msg me" data-i="d1_m1"></div>
+            <div class="msg bot" data-i="d1_m2"></div>
+            <div class="msg me" data-i="d1_m3"></div>
+            <div class="msg bot"><span data-i="d1_m4"></span>
+              <div class="kb"><span data-i="d1_k1"></span><span data-i="d1_k2"></span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div>
+          <h3 data-i="p2_t"></h3>
+          <p data-i="p2_d"></p>
+          <ul><li data-i="p2_a"></li><li data-i="p2_b"></li><li data-i="p2_c"></li></ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">discord.js</span><span class="tag">Telegram</span><span class="tag">REST API</span><span class="tag" data-i="tag_db"></span><span class="tag" data-i="tag_tests"></span></div>
+        </div>
+        <div class="demo">
+          <div class="bar"><div class="dot" style="background:#5865f2">⚙️</div><span data-i="d2_name"></span></div>
+          <div class="embed">
+            <b data-i="d2_title"></b>
+            <table>
+              <tr><td data-i="d2_r1"></td><td>128.40</td></tr>
+              <tr><td data-i="d2_r2"></td><td>131.90</td></tr>
+              <tr><td data-i="d2_r3"></td><td class="up">▲ 4.2%</td></tr>
+              <tr><td data-i="d2_r4"></td><td>12 / 24</td></tr>
+            </table>
+          </div>
+          <div class="embed" style="border-color:#4cd18a"><span data-i="d2_task"></span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div>
+          <h3 data-i="p3_t"></h3>
+          <p data-i="p3_d"></p>
+          <ul><li data-i="p3_a"></li><li data-i="p3_b"></li><li data-i="p3_c"></li></ul>
+          <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Apps Script</span><span class="tag">Excel</span><span class="tag">API</span></div>
+        </div>
+        <div class="demo">
+          <div class="bar"><div class="dot" style="background:#1f9d55">📗</div><span data-i="d3_name"></span></div>
+          <table class="sheet">
+            <tr><th data-i="d3_h1"></th><th data-i="d3_h2"></th><th data-i="d3_h3"></th><th data-i="d3_h4"></th></tr>
+            <tr><td data-i="d3_c1"></td><td class="n">2.5</td><td class="n">18.90</td><td class="n">47.25</td></tr>
+            <tr><td data-i="d3_c2"></td><td class="n">1.2</td><td class="n">6.40</td><td class="n">7.68</td></tr>
+            <tr><td data-i="d3_c3"></td><td class="n">0.8</td><td class="n">12.00</td><td class="n">9.60</td></tr>
+            <tr><td data-i="d3_c4"></td><td class="n">40</td><td class="n">0.35</td><td class="n">14.00</td></tr>
+            <tr class="tot"><td data-i="d3_tot"></td><td></td><td></td><td class="n">78.53 zł</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div>
+          <h3 data-i="p4_t"></h3>
+          <p data-i="p4_d"></p>
+          <ul><li data-i="p4_a"></li><li data-i="p4_b"></li></ul>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <div class="demo">
+          <div class="bar"><div class="dot" style="background:#e8b64c">🧮</div><span data-i="d4_name"></span></div>
+          <div class="calc">
+            <div class="field"><span data-i="d4_f1"></span><span>1 000</span></div>
+            <div class="field"><span data-i="d4_f2"></span><span>2%</span></div>
+            <div class="field"><span data-i="d4_f3"></span><span>20.00</span></div>
+            <div class="meter"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:10px" data-i="prj_more"></p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 data-i="how_title"></h2>
+      <p class="sub" data-i="how_sub"></p>
+      <div class="grid g4 steps">
+        <div class="card step reveal"><h3 data-i="s1_t"></h3><p data-i="s1_d"></p></div>
+        <div class="card step reveal"><h3 data-i="s2_t"></h3><p data-i="s2_d"></p></div>
+        <div class="card step reveal"><h3 data-i="s3_t"></h3><p data-i="s3_d"></p></div>
+        <div class="card step reveal"><h3 data-i="s4_t"></h3><p data-i="s4_d"></p></div>
+      </div>
+      <div class="note reveal" data-i="ai_note"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2 data-i="ct_title"></h2>
+        <p data-i="ct_d"></p>
+        <a class="btn main sparkle" id="useme" href="https://useme.com/pl/roles/contractor/albuss,741666/" target="_blank" rel="noopener" data-i="ct_btn"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer data-i="footer"></footer>
+
+<script>
+const T={
+pl:{
+nav_services:"Usługi",nav_projects:"Projekty",nav_how:"Jak pracuję",nav_contact:"Kontakt",
+hero_eyebrow:"Boty · Automatyzacje · Arkusze",
+hero_title:"Zamieniam powtarzalną pracę w <em>automatyzację</em>",
+hero_lead:"Tworzę boty Telegram i Discord, arkusze Google i Excel z automatyzacją oraz proste aplikacje webowe. Ty mówisz, co zabiera Ci czas, a ja robię z tego narzędzie.",
+hero_cta:"Napisz do mnie",hero_cta2:"Zobacz projekty",
+srv_title:"Co mogę dla Ciebie zrobić",srv_sub:"Małe i średnie zadania, które oszczędzają godziny pracy każdego tygodnia.",
+srv1_t:"Boty Telegram i Discord",srv1_d:"Zamówienia, zapisy, powiadomienia, katalog produktów, obsługa grupy lub społeczności.",
+srv2_t:"Arkusze z automatyzacją",srv2_d:"Google Sheets i Excel: kalkulatory kosztów, raporty, pobieranie danych, Apps Script.",
+srv3_t:"Integracje API",srv3_d:"Połączę Twój arkusz, bota lub stronę z innym serwisem, żeby dane płynęły same.",
+srv4_t:"Tłumaczenia UA / RU ↔ PL",srv4_d:"Teksty, strony i materiały dla klientów. Bez tłumaczeń przysięgłych.",
+prj_title:"Projekty",prj_sub:"Działające rozwiązania, które zbudowałem. Zrzuty to wersje demo bez prawdziwych danych.",
+p1_t:"Rodzinny bot zakupowy",p1_d:"Bot Telegram, który pilnuje listy zakupów i budżetu rodziny.",
+p1_a:"lista zakupów i budżet w złotówkach, podsumowania miesiąca",p1_b:"rozumie wiadomości głosowe i zdjęcia paragonów (do 10 naraz)",p1_c:"lista życzeń i szukanie najlepszej ceny z pomocą AI",
+d1_name:"Bot zakupowy",d1_m1:"🎤 kup mleko, chleb i jajka",d1_m2:"✅ Dodano 3 produkty do listy",d1_m3:"ile wydaliśmy w tym miesiącu?",d1_m4:"Grudzień: 1 284 zł z 1 800 zł (71%)",d1_k1:"📋 Lista",d1_k2:"📊 Budżet",
+p2_t:"Bot dla sojuszu graczy (279 osób)",p2_d:"Bot Telegram i Discord dla zorganizowanej grupy graczy: rynek, produkcja i podział zadań.",
+p2_a:"ceny rynkowe na żywo z zewnętrznego API, wykresy i alerty",p2_b:"kalkulator produkcji, plan grupy, kto co robi i do kiedy",p2_c:"odczyt danych ze zrzutów ekranu, przypomnienia, raporty",
+tag_db:"baza danych",tag_tests:"73 testy",
+d2_name:"Bot społeczności",d2_title:"💰 Cena: Materiał A",d2_r1:"Kupno",d2_r2:"Sprzedaż",d2_r3:"7 dni",d2_r4:"Plan grupy",d2_task:"📌 Ania wzięła zadanie: 12 szt. do piątku",
+p3_t:"Kalkulator kosztów produkcji",p3_d:"Arkusz, który sam liczy koszt wyrobu i podpowiada, co się opłaca robić.",
+p3_a:"receptury i ceny pobierane automatycznie z API",p3_b:"koszt własny, marża i porównanie „kupić czy zrobić”",p3_c:"wersja Google Sheets i Excel",
+d3_name:"Koszt produktu",d3_h1:"Składnik",d3_h2:"Ilość",d3_h3:"Cena",d3_h4:"Koszt",d3_c1:"Orzechy (kg)",d3_c2:"Miód (kg)",d3_c3:"Czekolada (kg)",d3_c4:"Opakowanie",d3_tot:"Razem / partia",
+p4_t:"Kalkulator ryzyka (aplikacja webowa)",p4_d:"Interaktywny kalkulator w przeglądarce: wielkość pozycji i ryzyko według własnych zasad.",
+p4_a:"działa na telefonie i komputerze, bez instalacji",p4_b:"natychmiastowe przeliczenie przy każdej zmianie",
+d4_name:"Kalkulator",d4_f1:"Kapitał",d4_f2:"Ryzyko",d4_f3:"Maks. strata",
+prj_more:"Poza tym: mody i paczki modów do gier (Java, JavaScript), skrypty do automatyzacji komputera.",
+how_title:"Jak pracuję",how_sub:"Prosto, uczciwie i bez niespodzianek.",
+s1_t:"Pytania",s1_d:"Najpierw dopytuję o wszystkie szczegóły, a dopiero potem zaczynam.",
+s2_t:"Plan i cena",s2_d:"Dostajesz jasny zakres i stałą cenę za etap.",
+s3_t:"Postęp",s3_d:"Pokazuję wyniki po drodze, możesz korygować kierunek.",
+s4_t:"Oddanie",s4_d:"Działające rozwiązanie z krótką instrukcją. Poprawki po oddaniu w cenie.",
+ai_note:"<b>Pracuję z narzędziami AI.</b> Dzięki temu robię szybciej i taniej, a każdy wynik sprawdzam i testuję przed oddaniem.",
+ct_title:"Masz zadanie?",ct_d:"Opisz, co zabiera Ci czas. Odpowiadam w ciągu doby. Umowy i płatności przez Useme: bezpiecznie dla obu stron.",ct_btn:"Mój profil na Useme",
+footer:"© 2026 Vladislav · Albus"},
+en:{
+nav_services:"Services",nav_projects:"Projects",nav_how:"How I work",nav_contact:"Contact",
+hero_eyebrow:"Bots · Automation · Spreadsheets",
+hero_title:"I turn repetitive work into <em>automation</em>",
+hero_lead:"I build Telegram and Discord bots, automated Google Sheets and Excel files, and simple web apps. You tell me what eats your time, and I turn it into a tool.",
+hero_cta:"Contact me",hero_cta2:"See projects",
+srv_title:"What I can do for you",srv_sub:"Small and medium tasks that save hours of work every week.",
+srv1_t:"Telegram & Discord bots",srv1_d:"Orders, bookings, notifications, product catalogs, group and community management.",
+srv2_t:"Automated spreadsheets",srv2_d:"Google Sheets and Excel: cost calculators, reports, data import, Apps Script.",
+srv3_t:"API integrations",srv3_d:"I connect your sheet, bot or website to another service so data flows by itself.",
+srv4_t:"Translations UA / RU ↔ PL",srv4_d:"Texts, websites and customer materials. No sworn translations.",
+prj_title:"Projects",prj_sub:"Working solutions I have built. Screenshots are demo versions without real data.",
+p1_t:"Family shopping bot",p1_d:"A Telegram bot that keeps the family shopping list and budget in order.",
+p1_a:"shopping list and budget in PLN, monthly summaries",p1_b:"understands voice messages and receipt photos (up to 10 at once)",p1_c:"wish list and best-price search with AI",
+d1_name:"Shopping bot",d1_m1:"🎤 buy milk, bread and eggs",d1_m2:"✅ Added 3 items to the list",d1_m3:"how much did we spend this month?",d1_m4:"December: 1,284 zł of 1,800 zł (71%)",d1_k1:"📋 List",d1_k2:"📊 Budget",
+p2_t:"Bot for a 279-member gaming alliance",p2_d:"A Telegram and Discord bot for an organised gaming group: market, production and task planning.",
+p2_a:"live market prices from an external API, charts and alerts",p2_b:"production calculator, group plan, who does what and by when",p2_c:"reads data from screenshots, reminders, reports",
+tag_db:"database",tag_tests:"73 tests",
+d2_name:"Community bot",d2_title:"💰 Price: Material A",d2_r1:"Buy",d2_r2:"Sell",d2_r3:"7 days",d2_r4:"Group plan",d2_task:"📌 Anna took a task: 12 pcs by Friday",
+p3_t:"Production cost calculator",p3_d:"A spreadsheet that calculates product cost by itself and shows what is worth making.",
+p3_a:"recipes and prices pulled automatically from an API",p3_b:"unit cost, margin and a “buy or build” comparison",p3_c:"Google Sheets and Excel versions",
+d3_name:"Product cost",d3_h1:"Ingredient",d3_h2:"Qty",d3_h3:"Price",d3_h4:"Cost",d3_c1:"Nuts (kg)",d3_c2:"Honey (kg)",d3_c3:"Chocolate (kg)",d3_c4:"Packaging",d3_tot:"Total / batch",
+p4_t:"Risk calculator (web app)",p4_d:"An interactive in-browser calculator: position size and risk by your own rules.",
+p4_a:"works on phone and desktop, nothing to install",p4_b:"instant recalculation on every change",
+d4_name:"Calculator",d4_f1:"Capital",d4_f2:"Risk",d4_f3:"Max loss",
+prj_more:"Also: game mods and modpacks (Java, JavaScript), PC automation scripts.",
+how_title:"How I work",how_sub:"Simple, honest, no surprises.",
+s1_t:"Questions",s1_d:"I ask about every detail first and only then start.",
+s2_t:"Plan & price",s2_d:"You get a clear scope and a fixed price per stage.",
+s3_t:"Progress",s3_d:"I show results along the way so you can adjust direction.",
+s4_t:"Delivery",s4_d:"A working solution with a short guide. Fixes after delivery are included.",
+ai_note:"<b>I work with AI tools.</b> That makes me faster and cheaper, and I check and test every result before delivery.",
+ct_title:"Got a task?",ct_d:"Describe what takes up your time. I reply within 24 hours. Contracts and payments via Useme: safe for both sides.",ct_btn:"My Useme profile",
+footer:"© 2026 Vladislav · Albus"},
+uk:{
+nav_services:"Послуги",nav_projects:"Проєкти",nav_how:"Як я працюю",nav_contact:"Контакт",
+hero_eyebrow:"Боти · Автоматизація · Таблиці",
+hero_title:"Перетворюю рутину на <em>автоматизацію</em>",
+hero_lead:"Створюю боти Telegram і Discord, таблиці Google та Excel з автоматизацією, а також прості вебзастосунки. Ви кажете, що забирає ваш час, а я роблю з цього інструмент.",
+hero_cta:"Напишіть мені",hero_cta2:"Дивитися проєкти",
+srv_title:"Що я можу для вас зробити",srv_sub:"Невеликі та середні задачі, які щотижня економлять години роботи.",
+srv1_t:"Боти Telegram і Discord",srv1_d:"Замовлення, записи, сповіщення, каталог товарів, керування групою чи спільнотою.",
+srv2_t:"Таблиці з автоматизацією",srv2_d:"Google Sheets і Excel: калькулятори витрат, звіти, завантаження даних, Apps Script.",
+srv3_t:"Інтеграції через API",srv3_d:"З'єднаю вашу таблицю, бота чи сайт з іншим сервісом, щоб дані надходили самі.",
+srv4_t:"Переклади UA / RU ↔ PL",srv4_d:"Тексти, сайти та матеріали для клієнтів. Без присяжних перекладів.",
+prj_title:"Проєкти",prj_sub:"Робочі рішення, які я створив. Скріншоти — демоверсії без справжніх даних.",
+p1_t:"Сімейний бот для покупок",p1_d:"Telegram-бот, який стежить за списком покупок і бюджетом родини.",
+p1_a:"список покупок і бюджет у злотих, підсумки місяця",p1_b:"розуміє голосові повідомлення та фото чеків (до 10 одразу)",p1_c:"список бажань і пошук найкращої ціни за допомогою ШІ",
+d1_name:"Бот покупок",d1_m1:"🎤 купи молоко, хліб і яйця",d1_m2:"✅ Додано 3 товари до списку",d1_m3:"скільки ми витратили цього місяця?",d1_m4:"Грудень: 1 284 zł з 1 800 zł (71%)",d1_k1:"📋 Список",d1_k2:"📊 Бюджет",
+p2_t:"Бот для альянсу гравців (279 осіб)",p2_d:"Бот Telegram і Discord для організованої групи гравців: ринок, виробництво та розподіл завдань.",
+p2_a:"ринкові ціни наживо із зовнішнього API, графіки та сповіщення",p2_b:"калькулятор виробництва, план групи: хто що робить і до коли",p2_c:"зчитування даних зі скріншотів, нагадування, звіти",
+tag_db:"база даних",tag_tests:"73 тести",
+d2_name:"Бот спільноти",d2_title:"💰 Ціна: Матеріал A",d2_r1:"Купівля",d2_r2:"Продаж",d2_r3:"7 днів",d2_r4:"План групи",d2_task:"📌 Аня взяла завдання: 12 шт. до п'ятниці",
+p3_t:"Калькулятор собівартості",p3_d:"Таблиця, яка сама рахує собівартість виробу й підказує, що вигідно робити.",
+p3_a:"рецептури та ціни підтягуються автоматично з API",p3_b:"собівартість, маржа й порівняння «купити чи зробити»",p3_c:"версії для Google Sheets і Excel",
+d3_name:"Собівартість",d3_h1:"Інгредієнт",d3_h2:"К-сть",d3_h3:"Ціна",d3_h4:"Вартість",d3_c1:"Горіхи (кг)",d3_c2:"Мед (кг)",d3_c3:"Шоколад (кг)",d3_c4:"Упаковка",d3_tot:"Разом / партія",
+p4_t:"Калькулятор ризику (вебзастосунок)",p4_d:"Інтерактивний калькулятор у браузері: розмір позиції та ризик за власними правилами.",
+p4_a:"працює на телефоні й комп'ютері, без встановлення",p4_b:"миттєвий перерахунок при кожній зміні",
+d4_name:"Калькулятор",d4_f1:"Капітал",d4_f2:"Ризик",d4_f3:"Макс. збиток",
+prj_more:"Крім того: моди та збірки модів для ігор (Java, JavaScript), скрипти для автоматизації комп'ютера.",
+how_title:"Як я працюю",how_sub:"Просто, чесно й без сюрпризів.",
+s1_t:"Питання",s1_d:"Спочатку уточнюю всі деталі, і лише потім починаю.",
+s2_t:"План і ціна",s2_d:"Ви отримуєте чіткий обсяг і фіксовану ціну за етап.",
+s3_t:"Прогрес",s3_d:"Показую результати по ходу, ви можете скоригувати напрямок.",
+s4_t:"Здача",s4_d:"Робоче рішення з короткою інструкцією. Виправлення після здачі входять у ціну.",
+ai_note:"<b>Я працюю з інструментами ШІ.</b> Завдяки цьому роблю швидше й дешевше, а кожен результат перевіряю й тестую перед здачею.",
+ct_title:"Маєте завдання?",ct_d:"Опишіть, що забирає ваш час. Відповідаю протягом доби. Договори й оплата через Useme: безпечно для обох сторін.",ct_btn:"Мій профіль на Useme",
+footer:"© 2026 Vladislav · Albus"}
+};
+function setLang(l){
+  if(!T[l])l="pl";
+  document.documentElement.lang=l==="uk"?"uk":l;
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(v!==undefined)e.innerHTML=v});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  document.getElementById("useme").href="https://useme.com/"+(l==="en"?"en":"pl")+"/roles/contractor/albuss,741666/";
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let start="pl";try{start=localStorage.getItem("lang")||((navigator.language||"").startsWith("uk")?"uk":(navigator.language||"").startsWith("pl")?"pl":(navigator.language||"").startsWith("en")?"en":"pl")}catch(e){}
+setLang(start);
+
+// sparks
+document.querySelectorAll(".sparkle").forEach(el=>el.addEventListener("mouseenter",e=>{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<10;i++){const s=document.createElement("i");s.className="spark";
+    s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
+    const a=Math.random()*Math.PI*2,d=20+Math.random()*40;
+    s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d-20+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),700);}
+}));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
