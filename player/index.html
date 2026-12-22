@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self' https://accounts.spotify.com https://api.spotify.com https://api.open-meteo.com">
+<title>Плеер под место</title><link rel="icon" href="../favicon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:#12161b;color:#eef1f4;font:17px/1.4 -apple-system,system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) 20px 32px;display:flex;flex-direction:column;gap:20px;max-width:480px;margin-inline:auto}
+#scene{font-size:40px;line-height:1.1;font-weight:700;margin:4px 0 12px;color:#ffb35c}
+#track{min-height:48px;margin:0}#msg{min-height:24px;margin:0;color:#a9b4bf}#msg.bad{color:#ff9d8a}
+button{font:inherit;color:inherit;background:#242b33;border:0;border-radius:12px;min-height:52px;padding:0 16px}
+button:active{background:#333d48}button:focus-visible{outline:2px solid #ffb35c;outline-offset:2px}
+.main{width:100%;background:#ffb35c;color:#1b1204;font-weight:700;min-height:64px;font-size:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}#nothere{width:100%}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}#chips button{min-height:44px;font-size:15px}
+#chips [aria-pressed=true]{background:#ffb35c;color:#1b1204;font-weight:600}
+label{display:flex;gap:12px;align-items:center;min-height:44px}input{width:22px;height:22px;accent-color:#ffb35c}
+small,footer{color:#8d99a5;font-size:13px}footer{margin-top:auto}a{color:inherit}#copy{min-height:44px;font-size:15px}
+</style></head><body>
+<p id="msg" role="status"></p>
+<section id="closed" hidden><h1>Закрытый тест</h1><p>Плеер открывается только по личной ссылке.</p></section>
+<section id="auth" hidden><h1>Плеер под место</h1><p>Войди в свой Spotify, это нужно один раз.</p><button id="login" class="main">Войти в Spotify</button></section>
+<section id="app" hidden>
+  <button id="start" class="main">Старт</button>
+  <div id="live" hidden>
+    <small id="geo">ищу место…</small><div id="scene">…</div><p id="track"></p>
+    <div class="row"><button id="pause">Пауза / играть</button><button id="next">Дальше</button></div>
+    <button id="nothere">Не сюда</button>
+  </div>
+  <p><small>Сцена</small></p><div id="chips"></div>
+  <label><input type="checkbox" id="now">Менять сразу, не доигрывать</label>
+  <p><button id="copy">Скопировать журнал</button></p>
+</section>
+<footer>Музыка: Spotify. Карта: © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>. Погода: <a href="https://open-meteo.com/">Open-Meteo</a>. Место никуда не записывается.</footer>
+<script type="module" src="app.js"></script>
+</body></html>
