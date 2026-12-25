@@ -100,6 +100,12 @@ h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:8px}
 .meter{height:10px;border-radius:999px;background:#1a2140;overflow:hidden}
 .meter i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#4cd18a,var(--gold),var(--ember))}
 
+/* podgląd ze zrzutem */
+a.demo{display:block;position:relative;transition:border-color .2s}
+a.demo:hover,a.demo:focus-visible{border-color:var(--gold)}
+a.demo img{display:block;width:100%;height:auto}
+.proj .btn{margin-top:18px;padding:10px 18px;font-size:.95rem}
+
 /* steps */
 .steps{counter-reset:s}
 .step{counter-increment:s;position:relative;padding-left:58px}
@@ -167,6 +173,28 @@ footer{padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
     <div class="wrap">
       <h2 data-i="prj_title"></h2>
       <p class="sub" data-i="prj_sub"></p>
+
+      <div class="proj reveal">
+        <div>
+          <h3 data-i="p5_t"></h3>
+          <p data-i="p5_d"></p>
+          <ul><li data-i="p5_a"></li><li data-i="p5_b"></li><li data-i="p5_c"></li></ul>
+          <div class="tags"><span class="tag">Three.js</span><span class="tag">WebGL</span><span class="tag">JavaScript</span><span class="tag">Landing page</span></div>
+          <a class="btn sparkle" href="rubryka/" target="_blank" rel="noopener" data-i="p5_btn"></a>
+        </div>
+        <a class="demo" href="rubryka/" target="_blank" rel="noopener"><img src="podglad-rubryka.jpg" alt="Rubryka: 3D demo" width="1100" height="657" loading="lazy"></a>
+      </div>
+
+      <div class="proj reveal">
+        <div>
+          <h3 data-i="p6_t"></h3>
+          <p data-i="p6_d"></p>
+          <ul><li data-i="p6_a"></li><li data-i="p6_b"></li><li data-i="p6_c"></li></ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">PDF</span><span class="tag">DTP</span></div>
+          <a class="btn sparkle" href="krzyzowka-probka-3.pdf" target="_blank" rel="noopener" data-i="p6_btn"></a>
+        </div>
+        <a class="demo" href="krzyzowka-probka-3.pdf" target="_blank" rel="noopener"><img src="podglad-krzyzowka.jpg" alt="Krzyżówka panoramiczna A5" width="1000" height="680" loading="lazy"></a>
+      </div>
 
       <div class="proj reveal">
         <div>
@@ -255,7 +283,6 @@ footer{padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
       <h2 data-i="x_title"></h2>
       <p class="sub" data-i="x_sub"></p>
       <div class="grid g4">
-        <div class="card reveal"><div class="ico">🌐</div><h3 data-i="x1_t"></h3><p data-i="x1_d"></p></div>
         <div class="card reveal"><div class="ico">🐍</div><h3 data-i="x2_t"></h3><p data-i="x2_d"></p></div>
         <div class="card reveal"><div class="ico">🧹</div><h3 data-i="x3_t"></h3><p data-i="x3_d"></p></div>
         <div class="card reveal"><div class="ico">📈</div><h3 data-i="x4_t"></h3><p data-i="x4_d"></p></div>
@@ -321,9 +348,12 @@ d3_name:"Koszt produktu",d3_h1:"Składnik",d3_h2:"Ilość",d3_h3:"Cena",d3_h4:"K
 p4_t:"Kalkulator ryzyka (aplikacja webowa)",p4_d:"Interaktywny kalkulator w przeglądarce: wielkość pozycji i ryzyko według własnych zasad.",
 p4_a:"działa na telefonie i komputerze, bez instalacji",p4_b:"natychmiastowe przeliczenie przy każdej zmianie",
 d4_name:"Kalkulator",d4_f1:"Kapitał",d4_f2:"Ryzyko",d4_f3:"Maks. strata",
+p5_t:"Interaktywna strona 3D",p5_d:"Demo strony dla aplikacji księgowej: paragony wylatują z pudełka i podczas przewijania układają się w gotowy raport.",
+p5_a:"scena 3D i animacje sterowane przewijaniem",p5_b:"papiery reagują na kursor, wykres można klikać",p5_c:"działa na telefonie i komputerze",p5_btn:"Otwórz demo",
+p6_t:"Generator krzyżówek do druku",p6_d:"Program układa krzyżówki panoramiczne z listy haseł i zapisuje gotowy plik PDF.",
+p6_a:"sam krzyżuje hasła i sprawdza, czy nie ma błędów",p6_b:"od razu tworzy klucz z rozwiązaniami",p6_c:"PDF w A5, czcionki zamienione na krzywe, tylko kolor czarny",p6_btn:"Zobacz próbkę (PDF)",
 prj_more:"Poza tym: mody i paczki modów do gier (Java, JavaScript), skrypty do automatyzacji komputera.",
 x_title:"Mogę też zrobić",x_sub:"Umiem to wykonać, choć nie mam jeszcze takich projektów w portfolio.",
-x1_t:"Strony wizytówki i landing page",x1_d:"Szybka strona dla firmy lub usługi, w kilku językach, działająca na telefonie. Taka jak ta.",
 x2_t:"Skrypty w Pythonie",x2_d:"Pobieranie danych ze stron, obróbka plików CSV i Excel, automatyczne raporty.",
 x3_t:"Porządkowanie danych",x3_d:"Usuwanie duplikatów, rozdzielanie zlepionych kolumn, łączenie plików, przygotowanie do importu.",
 x4_t:"Dashboardy i raporty w arkuszach",x4_d:"Podsumowania, wykresy, formatowanie warunkowe, listy wyboru, audyt formuł.",
@@ -365,9 +395,12 @@ d3_name:"Product cost",d3_h1:"Ingredient",d3_h2:"Qty",d3_h3:"Price",d3_h4:"Cost"
 p4_t:"Risk calculator (web app)",p4_d:"An interactive in-browser calculator: position size and risk by your own rules.",
 p4_a:"works on phone and desktop, nothing to install",p4_b:"instant recalculation on every change",
 d4_name:"Calculator",d4_f1:"Capital",d4_f2:"Risk",d4_f3:"Max loss",
+p5_t:"Interactive 3D website",p5_d:"A demo page for an accounting app: receipts fly out of a box and settle into a finished report as you scroll.",
+p5_a:"3D scene and scroll-driven animation",p5_b:"papers react to the cursor, the chart is clickable",p5_c:"works on phone and desktop",p5_btn:"Open the demo",
+p6_t:"Print-ready crossword generator",p6_d:"A program that builds arrow crosswords from a word list and saves a finished PDF.",
+p6_a:"crosses the words by itself and checks for errors",p6_b:"creates the answer key at the same time",p6_c:"A5 PDF, fonts converted to outlines, black ink only",p6_btn:"See a sample (PDF)",
 prj_more:"Also: game mods and modpacks (Java, JavaScript), PC automation scripts.",
 x_title:"I can also do",x_sub:"I can build these, although I do not have such projects in my portfolio yet.",
-x1_t:"Business cards and landing pages",x1_d:"A fast multilingual website for a company or service that works on phones. Like this one.",
 x2_t:"Python scripts",x2_d:"Collecting data from websites, processing CSV and Excel files, automatic reports.",
 x3_t:"Data clean-up",x3_d:"Removing duplicates, splitting merged columns, combining files, preparing data for import.",
 x4_t:"Spreadsheet dashboards and reports",x4_d:"Summaries, charts, conditional formatting, drop-down lists, formula audits.",
@@ -409,9 +442,12 @@ d3_name:"Собівартість",d3_h1:"Інгредієнт",d3_h2:"К-сть
 p4_t:"Калькулятор ризику (вебзастосунок)",p4_d:"Інтерактивний калькулятор у браузері: розмір позиції та ризик за власними правилами.",
 p4_a:"працює на телефоні й комп'ютері, без встановлення",p4_b:"миттєвий перерахунок при кожній зміні",
 d4_name:"Калькулятор",d4_f1:"Капітал",d4_f2:"Ризик",d4_f3:"Макс. збиток",
+p5_t:"Інтерактивний 3D-сайт",p5_d:"Демо сторінки для бухгалтерського застосунку: чеки вилітають із коробки й під час прокручування складаються в готовий звіт.",
+p5_a:"3D-сцена та анімації, керовані прокручуванням",p5_b:"папери реагують на курсор, графік можна натискати",p5_c:"працює на телефоні й комп'ютері",p5_btn:"Відкрити демо",
+p6_t:"Генератор кросвордів для друку",p6_d:"Програма складає панорамні кросворди зі списку слів і зберігає готовий PDF.",
+p6_a:"сама схрещує слова й перевіряє, чи немає помилок",p6_b:"одразу створює ключ із відповідями",p6_c:"PDF формату A5, шрифти в кривих, лише чорна фарба",p6_btn:"Переглянути зразок (PDF)",
 prj_more:"Крім того: моди та збірки модів для ігор (Java, JavaScript), скрипти для автоматизації комп'ютера.",
 x_title:"Також можу зробити",x_sub:"Я вмію це виконати, хоча таких проєктів у портфоліо ще немає.",
-x1_t:"Сайти-візитки та лендинги",x1_d:"Швидкий багатомовний сайт для компанії чи послуги, що працює на телефоні. Як цей.",
 x2_t:"Скрипти на Python",x2_d:"Збір даних із сайтів, обробка файлів CSV та Excel, автоматичні звіти.",
 x3_t:"Упорядкування даних",x3_d:"Видалення дублікатів, розділення злиплих колонок, об'єднання файлів, підготовка до імпорту.",
 x4_t:"Дашборди та звіти в таблицях",x4_d:"Підсумки, графіки, умовне форматування, випадні списки, аудит формул.",
